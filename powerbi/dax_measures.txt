@@ -1,0 +1,49 @@
+// Calculated table
+dim_year = SELECTCOLUMNS(GENERATESERIES(1999, 2024, 1), "year", [Value])
+
+// Measures (add one at a time)
+Total Cases = SUM(fact_disease_cases[cases])
+
+Rate per 100k =
+VAR known = FILTER(fact_disease_cases, NOT ISBLANK(fact_disease_cases[cases]))
+VAR pop =
+    SUMX(known,
+        LOOKUPVALUE(fact_population[population],
+            fact_population[fips], fact_disease_cases[fips],
+            fact_population[year], fact_disease_cases[year]))
+RETURN IF(HASONEVALUE(dim_disease[disease_name]),
+    DIVIDE(SUMX(known, fact_disease_cases[cases]), pop) * 100000)
+
+Cases YoY % =
+VAR y = SELECTEDVALUE(dim_year[year])
+VAR prev = CALCULATE([Total Cases], REMOVEFILTERS(dim_year), dim_year[year] = y - 1)
+RETURN IF(NOT ISBLANK(prev), DIVIDE([Total Cases] - prev, prev))
+
+Suppressed Case Cells =
+CALCULATE(COUNTROWS(fact_disease_cases), fact_disease_cases[is_suppressed] = TRUE())
+
+Observed Deaths = SUM(fact_mortality[deaths])
+
+Death Counts Hidden % =
+DIVIDE(
+    CALCULATE(COUNTROWS(fact_mortality), fact_mortality[is_suppressed] = TRUE()),
+    COUNTROWS(fact_mortality))
+
+// Calculated columns on fact_model_results
+model_name = SWITCH(fact_model_results[model],
+    "B", "Add mortality", "C", "Add air quality and drought", "D", "Add everything")
+
+verdict = IF(fact_model_results[lo] > 0, "Better",
+    IF(fact_model_results[hi] < 0, "Worse", "No clear difference"))
+
+// More measures
+Counties Reporting = CALCULATE(DISTINCTCOUNT(fact_disease_cases[fips]), NOT ISBLANK(fact_disease_cases[cases]))
+State Population = SUM(fact_population[population])
+Deaths Lower Bound = SUM(fact_mortality[deaths_lo])
+Deaths Upper Bound = SUM(fact_mortality[deaths_hi])
+Death Rate per 100k =
+IF(HASONEVALUE(fact_mortality[cause]),
+    DIVIDE(
+        CALCULATE(SUM(fact_mortality[deaths]), NOT ISBLANK(fact_mortality[deaths])),
+        CALCULATE(SUM(fact_mortality[population]), NOT ISBLANK(fact_mortality[deaths]))) * 100000)
+AUC Change = SELECTEDVALUE(fact_model_results[delta_auc])

@@ -1,0 +1,57 @@
+disease_id,disease_name,disease_group
+1,Anaplasmosis,Environment-linked
+2,Anthrax,Rare or other
+3,Babesiosis,Environment-linked
+4,"Botulism, Foodborne",Rare or other
+5,"Botulism, Other/Unknown",Rare or other
+6,"Botulism, Wound",Drug-linked
+7,Brucellosis,Rare or other
+8,Campylobacteriosis,Food and water (comparison)
+9,Chikungunya Virus Infection,Travel-associated
+10,Chlamydia,Sexually transmitted
+11,Cholera,Rare or other
+12,Ciguatera Fish Poisoning,Rare or other
+13,Coccidioidomycosis,Environment-linked
+14,Creutzfeldt-Jakob Disease and other Transmissible Spongiform Encephalopathies,Rare or other
+15,Cryptosporidiosis,Food and water (comparison)
+16,Cyclosporiasis,Food and water (comparison)
+17,Cysticercosis or Taeniasis,Rare or other
+18,Dengue Virus Infection,Travel-associated
+19,Domoic Acid Poisoning,Rare or other
+20,Early Syphilis,Mixed transmission
+21,Ehrlichiosis,Environment-linked
+22,Flavivirus Infection of Undetermined Species,Travel-associated
+23,Giardiasis,Food and water (comparison)
+24,Gonorrhea,Sexually transmitted
+25,HIV diagnoses,Mixed transmission
+26,Hantavirus Infection,Environment-linked
+27,Hemolytic Uremic Syndrome,Food and water (comparison)
+28,"Hepatitis E, acute infection",Rare or other
+29,Legionellosis,Environment-linked
+30,Leprosy,Rare or other
+31,Leptospirosis,Environment-linked
+32,Listeriosis,Food and water (comparison)
+33,Lyme Disease,Environment-linked
+34,Malaria,Travel-associated
+35,Paralytic Shellfish Poisoning,Rare or other
+36,Paratyphoid Fever,Travel-associated
+37,"Plague, human",Environment-linked
+38,Psittacosis,Rare or other
+39,Q Fever,Environment-linked
+40,"Rabies, human",Rare or other
+41,Relapsing Fever,Environment-linked
+42,Salmonellosis,Food and water (comparison)
+43,Scombroid Fish Poisoning,Rare or other
+44,Shiga toxin-producing E. coli (STEC) with HUS,Food and water (comparison)
+45,Shiga toxin-producing E. coli (STEC) without HUS,Food and water (comparison)
+46,Shigellosis,Food and water (comparison)
+47,Spotted Fever Rickettsiosis,Environment-linked
+48,Trichinosis,Rare or other
+49,Tularemia,Environment-linked
+50,"Typhoid Fever, case",Travel-associated
+51,Typhus Fever,Environment-linked
+52,Vibrio Infection (non-Cholera),Environment-linked
+53,"Viral Hemorrhagic Fevers (including Crimean-Congo, Ebola, Lassa, and Marburg viruses)",Rare or other
+54,Yellow Fever,Rare or other
+55,Yersiniosis,Food and water (comparison)
+56,Zika Virus Infection,Travel-associated
